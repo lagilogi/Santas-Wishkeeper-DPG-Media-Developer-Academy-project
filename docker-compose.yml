@@ -1,0 +1,58 @@
+services:
+  postgres:
+    container_name: postgres
+    build:
+      context: .
+      dockerfile: ./docker/postgres/Dockerfile
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=WishKeeper
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+    networks:
+      - wishkeeper
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    secrets:
+      - db_password
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d WishKeeper"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+      start_period: 2s
+
+  java-app:
+    container_name: java-app
+    build:
+      context: .
+      dockerfile: ./docker/app/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+      - POSTGRES_USERNAME=postgres
+      - POSTGRES_PATH=jdbc:postgresql://postgres:5432/WishKeeper
+    networks:
+      - wishkeeper
+    secrets:
+      - db_password
+
+networks:
+  wishkeeper:
+    driver: bridge
+    name: wishkeeper
+
+volumes:
+  postgres:
+    name: postgres_volume
+    driver: local
+
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt

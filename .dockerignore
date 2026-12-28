@@ -1,0 +1,47 @@
+# --- Build Output ---
+../../target/
+*.jar
+*.war
+*.ear
+
+# --- Version Control ---
+.git/
+.gitignore
+.gitattributes
+
+# --- IDE Files & Metadata ---
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# --- Documentation & Assets ---
+*.md
+docs/
+images/
+screenshots/
+
+# --- Tests (Optional but recommended if tests aren't run in final image) ---
+src/test/
+
+# --- OS Garbage & Hidden Files ---
+.DS_Store
+Thumbs.db
+
+# --- Secrets & Environment Configurations ---
+*.env
+*.local
+secrets/
+.vault/
+
+### AI / Claude ###
+/.claude
