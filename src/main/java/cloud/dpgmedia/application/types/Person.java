@@ -1,8 +1,6 @@
 package cloud.dpgmedia.application.types;
 
-import cloud.dpgmedia.application.customExceptions.InvalidWishCountException;
 import cloud.dpgmedia.application.customExceptions.PersonException;
-
 import java.time.LocalDate;
 
 public class Person {
